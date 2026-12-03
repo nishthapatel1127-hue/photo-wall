@@ -44,8 +44,9 @@ function next() {
 }
 
 async function poll() {
+  const asked = current;
   try {
-    const response = await fetch(`feed.php?after=${cursor}&current=${current}`, { cache: 'no-store' });
+    const response = await fetch(`feed.php?after=${cursor}&current=${asked}`, { cache: 'no-store' });
     if (response.status === 403) {
       location.reload();
       return;
@@ -56,7 +57,8 @@ async function poll() {
       for (const item of data.events) {
         (item.isNew ? fresh : replays).push(item);
       }
-      if (!data.currentExists) next();
+      // Ignore the answer if the slide changed while the request was in flight.
+      if (!data.currentExists && asked === current) next();
       else if (timer === null) next();
     }
   } catch (error) {

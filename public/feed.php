@@ -16,8 +16,11 @@ purge_expired(config_int('RETENTION_DAYS', 30));
 
 $after = (int) ($_GET['after'] ?? -1);
 $current = (int) ($_GET['current'] ?? 0);
+// Read the newest id BEFORE the events: an upload landing between the two queries
+// is then picked up by the next poll instead of being skipped.
+$latest = $after < 0 ? latest_event_id() : $after;
 $events = events_after($after);
-$cursor = $events ? end($events)['id'] : ($after < 0 ? latest_event_id() : $after);
+$cursor = $events ? end($events)['id'] : $latest;
 
 echo json_encode([
     'cursor' => $cursor,

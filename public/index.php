@@ -106,6 +106,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             replay_photos((int) $visitor['id']);
             redirect_with('Your photos are queued for the screen.');
         } elseif ($action === 'delete' && $visitor) {
+            if (($_POST['confirm'] ?? '') !== 'yes') {
+                throw new InvalidArgumentException('Tick the box to confirm deletion.');
+            }
             delete_visitor((int) $visitor['id']);
             set_device_cookie('', 1);
             redirect_with('Your name and photos have been deleted.');
@@ -172,6 +175,9 @@ $csrf = '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">';
       <?php foreach (['replay' => 'Show my photos', 'forget' => 'Not you? Sign out', 'delete' => 'Delete my name and photos'] as $action => $label): ?>
         <form method="post">
           <?= $csrf ?><input type="hidden" name="action" value="<?= $action ?>">
+          <?php if ($action === 'delete'): ?>
+            <label class="check"><input type="checkbox" name="confirm" value="yes" required><span>Yes, delete everything permanently.</span></label>
+          <?php endif ?>
           <button class="<?= $action === 'delete' ? 'danger' : 'secondary' ?>"><?= $label ?></button>
         </form>
       <?php endforeach ?>

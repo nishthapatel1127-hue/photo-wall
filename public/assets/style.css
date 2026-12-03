@@ -13,7 +13,7 @@ button.secondary { background: #4c4a45; }
 button.danger { background: #9b2c2c; }
 .notice { padding: .8rem 1rem; border-radius: 8px; background: #dcefe5; }
 .error { background: #f8dcdc; }
-.code { font: bold 1.5rem monospace; letter-spacing: .1em; }
+.code { font: bold 1.5rem monospace; letter-spacing: .1em; white-space: nowrap; display: inline-block; }
 .thumbs { display: flex; flex-wrap: wrap; gap: .5rem; }
 .thumbs img { width: 6rem; height: 6rem; object-fit: cover; border-radius: 8px; }
 .screen { background: #000; color: #fff; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
